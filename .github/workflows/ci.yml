@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint (placeholder)
+        run: echo "Add flake8/ruff or other linters as needed."
+
+      - name: Test (placeholder)
+        run: echo "Add pytest or other test runners as needed."
+
+      - name: Dependency audit (placeholder)
+        run: echo "Add pip-audit or safety as needed."
