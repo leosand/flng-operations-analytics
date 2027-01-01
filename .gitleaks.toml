@@ -1,0 +1,10 @@
+title = "flng false positives"
+
+[allowlist]
+# Guide de test, mention generique de cle API.
+paths = [
+    "API_TESTING_GUIDE.md",
+]
+rules = [
+    "generic-api-key",
+]
